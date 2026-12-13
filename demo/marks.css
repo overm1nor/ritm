@@ -1,0 +1,210 @@
+/* Кликабельные карточки дисциплин и окно с отдельными оценками. */
+
+.subject-card {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  grid-template-columns: 46px minmax(0, 1fr) 120px 22px;
+}
+
+.subject-card:focus-visible {
+  outline: 3px solid rgba(36, 88, 198, .25);
+  outline-offset: 2px;
+}
+
+.subject-chevron {
+  color: #a9b5c9;
+  font-size: 1.8rem;
+  line-height: 1;
+  transition: transform .18s ease, color .18s ease;
+}
+
+.subject-card:hover .subject-chevron,
+.subject-card:focus-visible .subject-chevron {
+  color: var(--blue);
+  transform: translateX(3px);
+}
+
+.marks-dialog {
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(84vh, 780px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(16, 45, 107, .28);
+}
+
+.marks-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.marks-dialog::backdrop {
+  background: rgba(13, 35, 80, .45);
+  backdrop-filter: blur(3px);
+}
+
+.marks-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 26px 28px 0;
+}
+
+.marks-head .eyebrow {
+  margin: 0;
+}
+
+.marks-head h2 {
+  margin: 6px 0 0;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+.marks-average {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.marks-dialog .dialog-close {
+  position: static;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #f2f5fa;
+  color: #59677e;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.marks-dialog .dialog-close:hover {
+  background: #e7edf7;
+}
+
+.marks-status {
+  margin: 18px 28px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #eef4ff;
+  color: #3d5680;
+  font-size: .9rem;
+}
+
+.marks-status.error {
+  background: #fff0f0;
+  color: #b3261e;
+}
+
+.marks-empty {
+  margin: 18px 28px 0;
+  padding: 18px;
+  border: 1px dashed #cdd8e8;
+  border-radius: 14px;
+  color: #60708c;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+.marks-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0 28px 4px;
+  list-style: none;
+  overflow: auto;
+}
+
+.mark-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fbfcff;
+}
+
+.mark-value {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border-radius: 12px;
+  background: #e8f7ef;
+  color: #116a48;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.mark-value.text {
+  background: #eef2f9;
+  color: #3d5680;
+  font-size: 1rem;
+}
+
+.mark-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mark-body strong {
+  line-height: 1.35;
+}
+
+.mark-meta {
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+.mark-detail {
+  color: #45536b;
+  font-size: .92rem;
+  line-height: 1.4;
+}
+
+.mark-comment {
+  color: #3d5680;
+  font-size: .9rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.marks-note {
+  margin: 16px 28px 24px;
+  color: #8a94a6;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 620px) {
+  .subject-card {
+    grid-template-columns: 36px minmax(0, 1fr) 74px 16px;
+    gap: 10px;
+    padding: 15px 14px;
+  }
+
+  .marks-head {
+    padding: 22px 20px 0;
+  }
+
+  .marks-status,
+  .marks-empty,
+  .marks-note {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .marks-list {
+    padding: 0 20px 4px;
+  }
+}

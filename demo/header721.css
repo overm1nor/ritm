@@ -1,0 +1,10 @@
+/* Minimal transparent account header. Keep legacy controls for existing JS. */
+html body header.topbar.topbar{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;justify-content:space-between;gap:12px;color:var(--ink);height:60px}
+html body header.topbar.topbar::before,html body header.topbar.topbar::after{content:none!important}
+html body header.topbar.topbar > :not(.mobile-brand):not(#headerAccount){display:none!important}
+html body header.topbar.topbar .mobile-brand{display:block!important;font-family:"sans-serif-medium", "Roboto", system-ui, sans-serif!important;font-weight:600;font-size:28px;letter-spacing:.065em;line-height:1;color:inherit;background:none!important;text-shadow:none!important;box-shadow:none!important}
+html body header.topbar.topbar #headerAccount{display:grid!important;place-items:center;width:48px;height:48px;padding:10px;margin:0;color:inherit;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;cursor:pointer}
+#headerAccount svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#headerAccount:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html[data-atmosphere] body header.topbar.topbar{color:white!important}
+.profile-panel > #connectionStatus{display:inline-flex!important;align-self:start;margin-bottom:8px}

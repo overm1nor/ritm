@@ -1,0 +1,16 @@
+/* Shared action treatment; navigation, calendar cells and custom icon controls retain their geometry. */
+html body button:not(#bottomNav button):not(header.topbar button):not(.s73-category):not([role=tab]):not([aria-pressed]):not([aria-selected]):not([class*=calendar]):not([class*=day]):not([class*=mark]):not([class*=swatch]):not([class*=icon]):not([class*=close]):not([class*=pet]):not([class*=outfit]):not([class*=dock]):not([class*=grade]):not([class*=tile]):not([class*=chip]):not([class*=preset]):not([class*=theme]):not([class*=color]) {
+  font-family:inherit; font-weight:650; min-height:44px; border-radius:16px!important;
+  border:1px solid color-mix(in srgb,var(--blue) 25%,transparent)!important;
+  background:color-mix(in srgb,var(--blue) 13%,var(--paper))!important;
+  color:var(--ink)!important; box-shadow:none!important; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:transform .16s ease,background .22s ease,border-color .22s ease;
+}
+html body :is(button.submit-button,#loginSubmit,#connectButton,button[type=submit]):not(header.topbar button) {background:var(--blue)!important;color:var(--paper)!important;border-color:transparent!important;font-weight:750;border-radius:16px!important;min-height:44px}
+html body button.fresh-danger:not(header.topbar button) {background:color-mix(in srgb,#e5484d 14%,var(--paper))!important;color:var(--ink)!important;border:1px solid #e5484d80!important}
+html body button.fresh-action:active:not(:disabled){transform:scale(.97)}
+html body button.fresh-action:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+html body button.fresh-action:disabled{opacity:.48;cursor:default;transform:none}
+html[data-style=air] body button.fresh-action:not(.fresh-danger):not(.submit-button):not([type=submit]):not(#connectButton){background:color-mix(in srgb,var(--blue) 17%,transparent)!important;border-color:color-mix(in srgb,var(--blue) 35%,transparent)!important}
+@media(prefers-reduced-motion:reduce){html body button.fresh-action{transition:none!important;transform:none!important}}

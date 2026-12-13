@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self' data:; worker-src 'self'; form-action 'none'; object-src 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183b8f">
+  <meta name="description" content="Веб-прототип дневника Demo Edition">
+  <title>РИТМ — Demo Edition</title>
+  <script src="appearance-init.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="profiles.css">
+  <link rel="stylesheet" href="marks.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="appearance.css">
+  <link rel="stylesheet" href="schedule.css">
+  <link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="intelligence.css?v=6">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="splash74.css"><style>.college-search-screen{margin:24px 16px 0!important;width:auto!important;min-width:0;box-sizing:border-box}.college-search-screen article,.college-search-screen .identity-panel{box-sizing:border-box;min-width:0;width:100%}.college-search-screen input{width:100%;box-sizing:border-box}.profile-motto{font-style:italic}</style></head>
+<body><div id="introGlyph" role="status" aria-label="Запуск РИТМ"><div class="splash-bg" aria-hidden="true"></div><div class="splash-orb splash-orb-top" aria-hidden="true"></div><div class="splash-orb splash-orb-bottom" aria-hidden="true"></div><div class="splash-greeting"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 3 33 10 37 24 28 36 12 36 3 24 7 10Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><div class="splash-greeting-line"><div class="splash-greeting-text"></div><strong class="splash-name"></strong></div></div><div class="splash74-brand">РИТМ<span class="splash-vice-mark" aria-hidden="true">VI</span><small>Твой учебный ритм</small></div></div><script src="splash74.js"></script>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Навигация">
+      <a class="brand" href="#top" aria-label="РИТМ — Demo Edition">
+        <span class="brand-mark">КТ</span>
+        <span><strong>РИТМ</strong><small>Дневник</small></span>
+      </a>
+      <nav>
+        <a class="nav-link active" href="#journal"><span class="nav-icon">▤</span>Дневник</a>
+        
+        <a class="nav-link" href="#about"><span class="nav-icon">ⓘ</span>О приложении</a>
+      </nav>
+      <div class="privacy-note">
+        <span class="shield">✓</span>
+        <p><strong>Только чтение</strong><br>Все данные вымышлены.</p>
+      </div>
+    </aside>
+
+    <main id="top">
+      <div class="phone-status" aria-hidden="true"><span id="phoneClock"></span><span>РИТМ · ◉</span></div><header class="topbar"><span class="mobile-brand">РИТМ</span>
+        <button class="menu-button" id="menuButton" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        <div class="status-pill" id="connectionStatus"><span></span> Демонстрационный режим</div>
+        <button class="profile-button" id="connectButton" type="button">Demo Edition</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Тёмная тема" title="Тёмная тема" aria-pressed="false">☾</button>
+      <button class="theme-toggle" id="appearanceButton" type="button" aria-label="Настройки оформления" title="Оформление">⚙</button>
+      <button id="headerAccount" type="button" aria-label="Учётная запись" title="Учётная запись"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg></button></header>
+      <dialog id="appearanceDialog" class="appearance-dialog">
+        <form method="dialog"><button class="appearance-close" aria-label="Закрыть">×</button></form>
+        <h2>Оформление</h2>
+        <label for="styleChoice">Стиль интерфейса</label>
+        <select id="styleChoice"><option value="nothing">Nothing</option><option value="formula1">Formula 1 — Racing</option><option value="vice">Vice — Neon Sunset</option><option value="redline">Redline — Nothing Crimson</option><option value="expressive">Material Expressive</option><option value="minimal">Premium Minimal</option><option value="classic">Classic — исходный</option><option value="christmas">Новогодняя</option><option value="winter">Зимняя</option><option value="amoled">AMOLED</option><option value="cyberpunk">Cyberpunk</option><option value="retro">Ретро</option><option value="spring">Весенняя</option><option value="seasonal">Автоматическая сезонная</option><option value="oledred">OLED Red</option><option value="nord">Nord</option><option value="paper">Paper</option><option value="synthwave">Synthwave</option><option value="terminal">Terminal</option></select><label><input type="checkbox" id="winterMotion" checked> Праздничные анимации</label>
+        <label for="layoutChoice">Вид приложения</label><select id="layoutChoice"><option value="auto">Адаптивный</option><option value="phone">Мобильный на ПК</option></select><div id="mobileActions"><button type="button" id="fullScreen">Полноэкранный режим</button><button type="button" id="mobileInstall">Установить приложение</button></div><p id="mobileMessage" role="status"></p><label for="themeChoice">Цветовая тема</label>
+        <select id="themeChoice"><option value="system">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select>
+        <p>Настройки сохраняются на этом устройстве.</p>
+      </dialog>
+
+      <section class="hero" id="journal">
+        <div>
+          <p class="eyebrow">УЧЕБНЫЙ КАБИНЕТ</p>
+          <h1><span id="greetingPrefix">Добрый день</span><span id="greetingName">, Алексей</span>!</h1>
+          <p class="subtitle">Все дисциплины и средние баллы — на одном спокойном экране.</p>
+        </div>
+        <div class="group-card">
+          <span>Группа</span>
+          <strong id="heroGroup">ДЕМО-101</strong>
+          <small id="subjectCount">9 дисциплин</small>
+        </div>
+      </section>
+
+      <section class="profile-panel" aria-label="Выбор учебного профиля">
+        <div class="select-field featured">
+          <label for="studentSelect">Студент</label>
+          <select id="studentSelect">
+            <option value="alexey">Алексей Иванов · ДЕМО-101</option>
+            <option value="maria">Мария Смирнова · ДЕМО-102</option>
+            <option value="kirill">Кирилл Петров · ДЕМО-103</option>
+          </select>
+        </div>
+        <div class="select-field">
+          <label for="semesterSelect">Период</label>
+          <select id="semesterSelect">
+            <option value="current">2 семестр · 2026/27</option>
+            <option value="previous">1 семестр · 2026/27</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="dashboard-panel" aria-label="Главный экран">
+        <div class="dashboard-heading"><h2>Главный экран</h2><button id="dashboardSettings" type="button">Настроить</button><button id="installDiary" type="button" hidden>Установить</button></div>
+        <p id="offlineStatus" role="status" hidden>Нет сети. Личные оценки без подключения недоступны.</p>
+        <div id="dashboardWidgets" class="dashboard-grid">
+          <article data-widget="timer"><small id="timerLabel">Расписание</small><strong id="timerValue">—</strong><p id="timerSubject">Загрузка…</p><small id="timerDetail"></small></article>
+          <article data-widget="analytics"><small>Учебный пульс</small><strong id="pulseAverage">—</strong><p id="pulseCoverage"></p><div id="pulseBands" class="pulse-bands"></div><small id="pulseBest"></small></article>
+          <article data-widget="tomorrow"><small>Следующий учебный день</small><strong id="tomorrowCount">—</strong><p id="tomorrowDetail"></p></article>
+        </div>
+      </section>
+      <dialog id="dashboardDialog" class="appearance-dialog"><form method="dialog"><button class="appearance-close" aria-label="Закрыть">×</button></form><h2>Карточки главного экрана</h2><div id="widgetChoices"></div><p>Настройки сохраняются на этом устройстве.</p></dialog>
+      <section class="summary" aria-label="Сводка">
+        <article class="summary-card accent">
+          <div class="metric-icon">★</div>
+          <div><span>Средний балл</span><strong id="overallAverage">4,6</strong><small>по предметам с оценками</small></div>
+        </article>
+        <article class="summary-card">
+          <div class="metric-icon blue">✓</div>
+          <div><span>Отличный результат</span><strong id="excellentCount">1 предмет</strong><small>с баллом от 4,8</small></div>
+        </article>
+        <article class="summary-card">
+          <div class="metric-icon lilac">▦</div>
+          <div><span>Без среднего балла</span><strong id="pendingCount">6 предметов</strong><small>оценок пока недостаточно</small></div>
+        </article>
+      </section>
+
+      <section class="dashboard-panel intelligence"><h2>Учебный пульс</h2><div class="dashboard-grid"><article><small>GLYPH TIMELINE</small><div id="glyphBar"></div><p id="glyphInfo"></p></article><article><small>Учебная активность</small><p id="activityInfo"></p><div id="activityMap"></div><small>По оценкам открытых дисциплин в текущем сеансе.</small></article><article><h3>Уведомления <span id="noticeCount"></span></h3><button id="clearNotices">Очистить</button><ul id="noticeList"></ul><small>История изменений расписания и сводной успеваемости при открытом приложении.</small></article><article><h3>Поиск по колледжу</h3><input id="collegeQuery" placeholder="Группа, преподаватель, аудитория"><div id="searchCalendar" aria-live="polite"></div><ul id="collegeResults"></ul></article><article><h3>Персонализация</h3><button id="privacyToggle">Скрыть оценки</button></article></div></section><section id="schedule" class="schedule-panel">
+  <div class="schedule-heading"><h2>Расписание</h2><button id="scheduleRefresh" type="button">Обновить</button></div>
+  <div class="schedule-controls"><label>Источник расписания<select id="scheduleMode"><option value="college">Колледж (автоматически)</option><option value="group">Другая группа</option><option value="practice">Производственная практика / своё расписание</option></select></label><label id="overrideGroupLabel" hidden>Группа для главного экрана<select id="overrideGroup"></select></label></div>
+<div id="practiceEditor" hidden><p>Личное расписание хранится только в этом браузере. Время московское.</p><form id="practiceForm" class="schedule-controls"><label>Начало периода<input id="practiceFrom" type="date" required></label><label>Конец периода<input id="practiceTo" type="date" required></label><label>Начало дня<input id="practiceStart" type="time" required value="09:00"></label><label>Конец дня<input id="practiceEnd" type="time" required value="17:00"></label><label>Название<input id="practiceTitle" required maxlength="120" value="Производственная практика"></label><label>Место<input id="practicePlace" maxlength="120"></label><fieldset id="practiceDays"><legend>Рабочие дни</legend></fieldset><button type="submit">Сохранить расписание</button></form><p id="practiceMessage" role="status"></p></div><div id="collegeScheduleControls"><p id="scheduleStatus" role="status">Загрузка расписания…</p>
+  <div class="schedule-controls"><label>Группа<select id="scheduleGroup"></select></label><label>Неделя<select id="scheduleWeek"></select></label><label>День<select id="scheduleDay"></select></label></div>
+  <div class="intelligence"><button id="favoriteToggle">В избранное</button> <select id="favoriteGroups"></select> <button id="exportCalendar">Экспорт недели (.ics)</button></div><p id="scheduleNotice"></p></div><div id="practiceView" hidden><label>Дата <input id="practiceDate" type="date"></label></div><div class="day-step"><button id="prevDay" type="button">← Предыдущий день</button><button id="nextDay" type="button">Следующий день →</button></div><div class="separated-controls"><label><input type="checkbox" id="separatedStyle"> Separated Glass</label><input type="search" id="separatedSearch" placeholder="Предмет, преподаватель, место, тип" aria-label="Поиск по расписанию выбранного дня"></div><label><input type="checkbox" id="timelineToggle"> Таймлайн</label><div id="scheduleList"></div><div id="timelinePanel" hidden></div>
+</section>
+<section class="journal-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">ТЕКУЩИЙ СЕМЕСТР</p><h2>Мои дисциплины</h2></div>
+          <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти дисциплину" aria-label="Найти дисциплину"></label>
+        </div>
+        <div class="subject-list" id="subjectList"></div>
+        <p class="empty-state" id="emptyState" hidden>По вашему запросу ничего не найдено.</p>
+      </section>
+
+      <section class="about" id="about">
+<p class="eyebrow">О ПРИЛОЖЕНИИ</p><h2>РИТМ — студенческий помощник</h2>
+<p>Автономная демонстрация студенческого дневника. Все учебные данные вымышлены.</p>
+<div class="about-grid"><div><strong>Учёба</strong><span>Расписание занятий и экзаменов, статусы групп, оценки и статистика успеваемости из электронного дневника деможурнал.</span></div><div><strong>Персонализация</strong><span>Темы, обои колледжа и Ритмик, который меняется в зависимости от учебного периода.</span></div><div><strong>Безопасность</strong><span>Дневник доступен только для чтения. При включении «Запомнить меня» данные авторизации сохраняются в защищённом хранилище Android. Собственного сервера для сбора данных студентов нет.</span></div></div>
+<footer class="profile-credits"><h3>РИТМ · Web Demo 1.0</h3><p>От двух студентов студентам</p><p>Все данные вымышлены. Нет подключения к учебным организациям.</p></footer>
+</section>
+      
+    <nav id="bottomNav" aria-label="Разделы"></nav></main>
+  </div>
+  <div class="overlay" id="overlay"></div>
+  
+  <dialog class="marks-dialog" id="marksDialog" aria-labelledby="marksTitle">
+    <div class="marks-head">
+      <div>
+        <p class="eyebrow">ОЦЕНКИ ПО ДИСЦИПЛИНЕ</p>
+        <h2 id="marksTitle"></h2>
+        <p class="marks-average" id="marksAverage"></p>
+      </div>
+      <button class="dialog-close" id="marksClose" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <p class="marks-status" id="marksStatus" role="status"></p>
+    <p class="marks-empty" id="marksEmpty" hidden></p>
+    <div class="grade-mode" role="group" aria-label="Вид оценок"><button type="button" data-grade-mode="marks">Все оценки</button><button type="button" data-grade-mode="stats">Статистика</button></div><ul class="marks-list" id="marksList"></ul><div id="gradeStats" hidden></div>
+    <p class="marks-note">Оценки загружаются из журнала деможурнал в режиме только для чтения.</p>
+  </dialog>
+  <script src="dashboard-core.js"></script>
+  <script src="welcome-core.js"></script><script src="welcome.js"></script><script src="app.js"></script>
+  <script src="group-picker.js"></script><script src="practice.js"></script><script src="separated-core.js"></script><script src="schedule.js"></script>
+  <script src="dashboard.js"></script><script src="intelligence.js?v=6"></script>
+<link rel="stylesheet" href="v2.css"><script src="dock-core.js"></script><script src="v2.js"></script><script src="mobile.js"></script><script src="native-features.js"></script><link rel="stylesheet" href="winter.css"><script src="winter.js"></script><link rel="stylesheet" href="space.css"><script src="space.js"></script><link rel="stylesheet" href="flow.css"><script src="flow.js"></script><link rel="stylesheet" href="personal.css"><script src="personal.js"></script><link rel="stylesheet" href="identity.css"><script src="identity.js"></script><link rel="stylesheet" href="studio.css"><script src="mascot-core.js"></script><script src="fashion.js"></script><script src="studio.js"></script><link rel="stylesheet" href="smart.css"><link rel="stylesheet" href="practice-life.css"><script src="practice-life-core.js"></script><script src="practice-life.js"></script><script src="practice-prompt.js"></script><link rel="stylesheet" href="companion.css"><script src="companion-core.js"></script><script src="companion.js"></script><link rel="stylesheet" href="next-level.css"><script src="next-level.js"></script><link rel="stylesheet" href="refined.css"><link rel="stylesheet" href="designer.css"><script src="designer.js"></script><script src="refined.js"></script><script src="fluid-core.js"></script><link rel="stylesheet" href="fluid.css"><script src="fluid.js"></script><link rel="stylesheet" href="icon-studio.css"><script src="icon-studio.js"></script><link rel="stylesheet" href="launcher-gallery.css"><script src="dynamic-icon-core.js"></script><script src="launcher-gallery.js"></script><link rel="stylesheet" href="atmosphere.css"><script src="atmosphere.js"></script><link rel="stylesheet" href="air.css"><script src="air.js"></script><link rel="stylesheet" href="separated.css"><link rel="stylesheet" href="timeline.css"><script src="timeline-core.js"></script><script src="timeline.js"></script><link rel="stylesheet" href="next-experience.css"><script src="next-experience.js"></script><link rel="stylesheet" href="clean.css"><script src="clean.js"></script><link rel="stylesheet" href="refined62.css"><script src="refined62.js"></script><link rel="stylesheet" href="redline.css"><link rel="stylesheet" href="dock.css"><script src="dock.js"></script><link rel="stylesheet" href="exam.css"><script src="exam-core.js"></script><script src="exam.js"></script><link rel="stylesheet" href="refined70.css"><script src="refined70.js"></script><link rel="stylesheet" href="home71.css"><script src="home71-core.js"></script><script src="home71.js"></script><link rel="stylesheet" href="living.css"><script src="living-core.js"></script><script src="living.js"></script><link rel="stylesheet" href="header721.css"><script src="header721.js"></script><link rel="stylesheet" href="settings73.css"><script src="settings73.js"></script><link rel="stylesheet" href="fresh-buttons.css"><script src="fresh-buttons.js"></script><link rel="stylesheet" href="welcome.css"><link rel="stylesheet" href="compact-schedule.css"><script src="compact-schedule.js"></script><script>window.ritmSplashReady?.()</script><link rel="stylesheet" href="vice.css"><script src="vice.js"></script><link rel="stylesheet" href="polish.css"><script src="polish.js"></script><link rel="stylesheet" href="modern-controls.css"><script src="modern-controls.js"></script><link rel="stylesheet" href="stability.css"><script src="stability.js"></script><link rel="stylesheet" href="smooth78.css"><script src="smooth78.js"></script><link rel="stylesheet" href="typography.css"><script src="typography.js"></script><link rel="stylesheet" href="schedule-first.css"><script src="practice-mode-core.js"></script><script src="group-status.js"></script><script src="schedule-first.js"></script><link rel="stylesheet" href="racing.css"><script src="grade-mode.js"></script><script src="solid-wallpaper.js"></script><script>(()=>{const about=document.getElementById('about');for(const n of [...about.children])if(!n.matches('.eyebrow,h2,p,.about-grid,.profile-credits'))n.remove();})();</script><style>#about .profile-credits{display:block!important;text-align:center;padding:24px 12px 12px;color:inherit;font-size:.9rem;overflow-wrap:anywhere}#about .profile-credits p{margin:8px 0;color:inherit;line-height:1.5}#about .profile-credits hr{opacity:.2;margin:16px 0}#about .about-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}#about{padding-bottom:32px;overflow-wrap:anywhere}</style><link rel="stylesheet" href="campus-live.css"><script src="campus-windows.js"></script><script src="campus-live.js"></script><link rel="stylesheet" href="pixel-live.css"><script src="pixel-live.js"></script><script src="demo-controls.js"></script><style>#connectButton{display:none!important}.demo-controls{margin:12px 0;padding:12px;border:1px solid #8885;border-radius:16px}.demo-controls select{width:100%;margin-top:8px}</style></body>
+</html>
