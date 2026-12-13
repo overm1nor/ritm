@@ -8,3 +8,18 @@
 .atmosphere-gallery img[hidden]{display:none}
 .atmosphere-gallery .wallpaper-missing{opacity:.55}
 @media(max-width:480px){.atmosphere-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Responsive wallpaper composition: use the same source on every device. */
+.atmosphere-layer{overflow:hidden}
+.atmosphere-portrait{display:none;pointer-events:none}
+html[data-solid-wallpaper] .atmosphere-layer{visibility:hidden}
+.atmosphere-gallery button:focus-visible{outline:2px solid #bba4ff;outline-offset:3px}
+@media(min-width:768px) and (min-aspect-ratio:1/1){
+  .atmosphere-layer{background-image:none!important;--scene-height:88vh;--scene-width:calc(var(--scene-height) * .5625)}
+  .atmosphere-layer::before{content:'';position:absolute;inset:-36px;background-image:var(--ritm-wallpaper);background-size:cover;background-position:center;filter:blur(26px) brightness(.65);z-index:0}
+  .atmosphere-portrait{display:block;position:absolute;left:50%;top:50%;width:var(--scene-width);height:var(--scene-height);transform:translate(-50%,-50%);background-image:var(--ritm-wallpaper);background-size:100% 100%;background-position:center;border-radius:20px;box-shadow:0 12px 48px #0007;z-index:1}
+  .atmosphere-layer .pixel-live,.atmosphere-layer .campus-live-lights{position:absolute;inset:auto;left:50%;top:50%;width:var(--scene-width);height:var(--scene-height);transform:translate(-50%,-50%);border-radius:20px;overflow:hidden;z-index:2}
+  .atmosphere-layer.visible::after{z-index:3;background:linear-gradient(180deg,#080b1566,#080b1599)}
+  .atmosphere-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+  .atmosphere-gallery img{aspect-ratio:16/10;object-fit:contain}
+}
