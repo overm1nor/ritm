@@ -1,0 +1,81 @@
+.profile-button {
+  margin-left: auto;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 15px;
+  background: #1f56bd;
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.profile-button:hover { background: #19489f; }
+.profile-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 12px;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 0 clamp(22px, 5vw, 70px) 28px;
+}
+.select-field {
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.select-field.featured {
+  border-color: #b9caf0;
+  box-shadow: 0 8px 24px rgba(34, 76, 157, .07);
+}
+.select-field label {
+  display: block;
+  margin-bottom: 5px;
+  color: #71809a;
+  font-size: .75rem;
+  font-weight: 750;
+}
+.select-field select {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, #60708c 50%) calc(100% - 10px) calc(50% + 1px) / 5px 5px no-repeat,
+    linear-gradient(135deg, #60708c 50%, transparent 50%) calc(100% - 5px) calc(50% + 1px) / 5px 5px no-repeat;
+  padding: 2px 18px 2px 0;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+code { padding: 2px 5px; border-radius: 5px; background: #edf1f8; color: #32466e; }
+#connectionStatus > span { background: #90939d !important; }
+#connectionStatus[data-connection-state="connected"] > span { background: #35c98b !important; }
+#connectionStatus[data-connection-state="offline"] > span { background: #efb544 !important; }
+#connectionStatus[data-connection-state="error"] > span { background: #ef6269 !important; }
+.login-dialog { width: min(460px, calc(100% - 32px)); border: 0; border-radius: 24px; padding: 0; box-shadow: 0 30px 90px rgba(13, 35, 75, .28); }
+.login-dialog::backdrop { background: rgba(8, 24, 55, .54); backdrop-filter: blur(5px); }
+.login-dialog form { position: relative; display: grid; gap: 14px; padding: 32px; }
+.login-dialog h2 { margin: -4px 0 0; font-size: 1.65rem; }
+.login-dialog p { margin: 0; color: var(--muted); line-height: 1.5; }
+.login-dialog label { display: grid; gap: 7px; color: #59677e; font-size: .82rem; font-weight: 750; }
+.login-dialog input, .login-dialog select { width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+.login-dialog input:focus, .login-dialog select:focus { outline: 3px solid rgba(36, 88, 198, .14); border-color: #7d9de0; }
+.login-dialog input:disabled { background: #f1f4f9; color: #778398; }
+.login-dialog select:disabled { background: #f1f4f9; color: #778398; }
+.dialog-close { position: absolute; top: 16px; right: 18px; border: 0; background: transparent; color: #758098; font-size: 1.65rem; cursor: pointer; }
+.submit-button { border: 0; border-radius: 13px; padding: 13px 16px; background: #1f56bd; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.submit-button:disabled { opacity: .6; cursor: wait; }
+.form-error { min-height: 1.25em; color: #bc3030 !important; font-size: .85rem; }
+.login-dialog small { color: #7b879a; line-height: 1.45; }
+@media (max-width: 760px) {
+  .profile-panel { grid-template-columns: 1fr; padding-bottom: 24px; }
+  .profile-button { font-size: .82rem; padding: 9px 11px; }
+  .hero { padding-bottom: 18px; }
+  .summary { padding-top: 0; }
+}
+@media (max-width: 420px) {
+  .profile-button { font-size: 0; }
+  .profile-button::after { content: "Студент"; font-size: .8rem; }
+}

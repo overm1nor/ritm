@@ -1,0 +1,26 @@
+/* Redline: independent, opaque high-contrast dark theme. */
+html[data-style=formula1]{color-scheme:dark;--page:#0b0b0b;--paper:#191919;--ink:#f5f5f5;--muted:#b3b3b3;--line:#343434;--blue:#ff3c32;--navy:#161616;--tint:#292929;--side:#101010;--radius:18px;--accent:#e10600;color:var(--ink);background:var(--page)}
+html[data-style=formula1] .atmosphere-layer{visibility:hidden}
+html[data-style=formula1] body{background:var(--page)!important;color:var(--ink)}
+html[data-style=formula1] :is(.hero,.dashboard-panel,.profile-panel,.schedule-panel,.journal-section,.about){background:transparent!important;color:var(--ink)!important;--ink:#f5f5f5;--muted:#b3b3b3;--paper:#191919;--line:#343434;backdrop-filter:none!important;box-shadow:none}
+html[data-style=formula1] :is(.topbar,.summary-card,.subject-card,.group-card,.dashboard-grid article,.schedule-lesson,.news-card,.tl-card,.studio-pet,.identity-panel,.personal-panel,.select-field,.about-grid div,.r62-chart,.clean-settings-body>details,dialog,#bottomNav){background:#191919!important;color:#f5f5f5!important;border:1px solid #343434!important;border-radius:8px;box-shadow:none!important;backdrop-filter:none!important}
+html[data-style=formula1] :is(button,input:not([type=checkbox]):not([type=range]):not([type=radio]),select,textarea){font-family:inherit;color:var(--ink);background:#242424;border:1px solid #383838;border-radius:12px}
+html[data-style=formula1] :is(button[aria-pressed=true],.primary-button,.submit-button,.profile-button,.summary-card.accent){background:#e10600!important;color:white!important;border-color:#e33c48!important}
+html[data-style=formula1] :is(.tl-current,.schedule-lesson.current){background:#251416!important;border-color:#ff3c32!important;box-shadow:none!important}
+html[data-style=formula1] :is(progress,input[type=range],input[type=checkbox]){accent-color:#ff3c32}
+html[data-style=formula1] .r62-bars span{background:#e10600}
+html[data-style=formula1] #bottomNav button{background:transparent!important;border:0;color:#b3b3b3!important}
+html[data-style=formula1] #bottomNav button span:has(svg){background:transparent!important;color:inherit!important}
+html[data-style=formula1] #bottomNav :is(button.active,button[aria-current=page],button[aria-selected=true]){color:#ff3c32!important}
+html[data-style=formula1] .hero h1{letter-spacing:-.035em}
+html[data-style=formula1] :focus-visible{outline:2px solid #ff3c32;outline-offset:3px}
+html[data-style=formula1] body{background:repeating-linear-gradient(135deg,#101014 0 4px,#141419 4px 8px)!important}html[data-style=formula1] :is(.summary-card,.identity-panel,.subject-card){border-left:3px solid #e10600!important}html[data-style=formula1] :is(h1,h2,h3){font-style:italic;letter-spacing:-.025em}html[data-style=formula1] #bottomNav{border-top:2px solid #e10600!important}#sessionCenter{padding:12px;min-width:0}#sessionCenter article{padding:10px;margin:8px 0;gap:6px}#sessionCenter article p{margin:0;font-size:.88em}#sessionCenter textarea{min-height:44px}#sessionCenter #examEntry{width:100%;max-width:420px;box-sizing:border-box;margin:12px auto 0;padding:10px;gap:8px;background:transparent;box-shadow:none}#examEntry h4,#examEntry p{margin:0}#examEntry p:empty,#examEntry div:empty,#examEntry [hidden],#gradeStats[hidden],#marksList[hidden]{display:none!important}#examEntry .exam-row{padding:8px;margin:0;gap:6px}#examEntry button{min-height:44px}.session-actions{font-size:.85em}.grade-mode{display:flex;gap:8px;margin:8px 0}.grade-mode button{flex:1;min-height:44px}.grade-mode button[aria-pressed=true]{border:2px solid var(--blue);font-weight:bold}.grade-stat-row{display:grid;grid-template-columns:minmax(30px,auto) 1fr auto;align-items:center;gap:10px;margin:10px 0}.grade-stat-row progress{width:100%;accent-color:var(--blue)}
+
+/* Grade view segmented control */
+#marksDialog .grade-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-sizing:border-box}
+#marksDialog .grade-mode button{appearance:none;min-width:0;min-height:44px;padding:8px 4px;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:var(--ink)!important;font:inherit;font-size:.85rem;line-height:1.25;box-shadow:none!important;outline-offset:2px;white-space:normal}
+#marksDialog .grade-mode button[aria-pressed=true]{background:var(--tint,var(--line))!important;border-color:var(--blue)!important;font-weight:600;color:var(--ink)!important}
+#marksDialog [hidden]{display:none!important}
+
+#marksDialog[open]{width:min(720px,calc(100vw - 16px));height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box}
+#marksDialog .marks-head{padding:16px 16px 0;gap:10px} #marksDialog .marks-head h2{font-size:1.05rem;line-height:1.25} #marksDialog .grade-mode{flex-shrink:0;margin:10px 12px} #marksDialog .marks-list:not([hidden]),#marksDialog #gradeStats:not([hidden]){flex:1 0 auto;overflow:visible;min-height:0;padding:0 12px;align-content:start;margin-top:8px} #marksDialog .marks-note{margin:12px 16px;font-size:.72rem} #marksDialog .mark-row{padding:10px;grid-template-columns:44px minmax(0,1fr);gap:10px} #marksDialog .mark-body{overflow-wrap:anywhere}

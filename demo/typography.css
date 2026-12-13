@@ -1,0 +1,31 @@
+html body header.topbar.topbar .mobile-brand[data-brand-style]:not([data-brand-style="original"]){width:112px;max-width:45vw;line-height:0!important;letter-spacing:0!important;flex:none}
+.mobile-brand[data-brand-style] svg{display:block;width:100%;height:32px;overflow:visible}
+.brand-studio{margin-bottom:20px}.brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.brand-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:86px;padding:10px;border:1px solid var(--line);border-radius:16px;color:var(--ink);background:var(--paper);font-size:13px}.brand-grid button[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:-2px}.brand-preview{display:grid;place-items:center;width:100%;height:34px;font-size:24px;font-weight:600}.brand-preview svg{width:100%;max-width:120px;height:32px}.brand-grid button:focus-visible{outline:2px solid var(--blue)}
+
+/* Independent interface typography, using local Android/browser fonts. */
+html[data-interface-font=rounded],.interface-font-studio [data-font=rounded]{--interface-font: sans-serif-medium, sans-serif;}
+html[data-interface-font=condensed],.interface-font-studio [data-font=condensed]{--interface-font: sans-serif-condensed, "Arial Narrow", sans-serif;}
+html[data-interface-font=serif],.interface-font-studio [data-font=serif]{--interface-font: Georgia, "Noto Serif", serif;}
+html[data-interface-font=mono],.interface-font-studio [data-font=mono]{--interface-font: "Roboto Mono", monospace;}
+html[data-interface-font]:not([data-interface-font=system]) :is(body,button,input,select,textarea){font-family:var(--interface-font)!important;}
+.interface-font-preview{font-family:var(--interface-font,system-ui)!important;font-size:17px;line-height:1.4;white-space:normal;}
+
+@font-face{font-family:"Ritm tektur";src:url("fonts/tektur/regular.ttf") format("truetype");font-display:swap;}
+html[data-interface-font=tektur],.interface-font-studio [data-font=tektur]{--interface-font:"Ritm tektur",system-ui,sans-serif;}
+@font-face{font-family:"Ritm pixelifysans";src:url("fonts/pixelifysans/regular.ttf") format("truetype");font-display:swap;}
+html[data-interface-font=pixelifysans],.interface-font-studio [data-font=pixelifysans]{--interface-font:"Ritm pixelifysans",system-ui,sans-serif;}
+@font-face{font-family:"Ritm balsamiqsans";src:url("fonts/balsamiqsans/regular.ttf") format("truetype");font-display:swap;}
+html[data-interface-font=balsamiqsans],.interface-font-studio [data-font=balsamiqsans]{--interface-font:"Ritm balsamiqsans",system-ui,sans-serif;}
+@font-face{font-family:"Ritm russoone";src:url("fonts/russoone/regular.ttf") format("truetype");font-display:swap;}
+html[data-interface-font=russoone],.interface-font-studio [data-font=russoone]{--interface-font:"Ritm russoone",system-ui,sans-serif;}
+@font-face{font-family:"Ritm comfortaa";src:url("fonts/comfortaa/regular.ttf") format("truetype");font-display:swap;}
+html[data-interface-font=comfortaa],.interface-font-studio [data-font=comfortaa]{--interface-font:"Ritm comfortaa",system-ui,sans-serif;}
+@font-face{font-family:"Ritm oswald";src:url("fonts/oswald/regular.ttf") format("truetype");font-display:swap;}
+html[data-interface-font=oswald],.interface-font-studio [data-font=oswald]{--interface-font:"Ritm oswald",system-ui,sans-serif;}
+@font-face{font-family:"Ritm lobster";src:url("fonts/lobster/regular.ttf") format("truetype");font-display:swap;}
+html[data-interface-font=lobster],.interface-font-studio [data-font=lobster]{--interface-font:"Ritm lobster",system-ui,sans-serif;}
+@font-face{font-family:"Ritm playfairdisplay";src:url("fonts/playfairdisplay/regular.ttf") format("truetype");font-display:swap;}
+html[data-interface-font=playfairdisplay],.interface-font-studio [data-font=playfairdisplay]{--interface-font:"Ritm playfairdisplay",system-ui,sans-serif;}
+
+html[data-interface-font] .interface-font-studio .interface-font-preview{font-family:var(--interface-font,system-ui)!important;}
+.interface-font-studio [data-font=system]{--interface-font:system-ui;}

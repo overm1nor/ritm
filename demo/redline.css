@@ -1,0 +1,16 @@
+/* Redline: independent, opaque high-contrast dark theme. */
+html[data-style=redline]{color-scheme:dark;--page:#0b0b0b;--paper:#191919;--ink:#f5f5f5;--muted:#b3b3b3;--line:#343434;--blue:#ff5257;--navy:#161616;--tint:#292929;--side:#101010;--radius:18px;--accent:#c92330;color:var(--ink);background:var(--page)}
+html[data-style=redline] .atmosphere-layer{visibility:hidden}
+html[data-style=redline] body{background:var(--page)!important;color:var(--ink)}
+html[data-style=redline] :is(.hero,.dashboard-panel,.profile-panel,.schedule-panel,.journal-section,.about){background:transparent!important;color:var(--ink)!important;--ink:#f5f5f5;--muted:#b3b3b3;--paper:#191919;--line:#343434;backdrop-filter:none!important;box-shadow:none}
+html[data-style=redline] :is(.topbar,.summary-card,.subject-card,.group-card,.dashboard-grid article,.schedule-lesson,.news-card,.tl-card,.studio-pet,.identity-panel,.personal-panel,.select-field,.about-grid div,.r62-chart,.clean-settings-body>details,dialog,#bottomNav){background:#191919!important;color:#f5f5f5!important;border:1px solid #343434!important;border-radius:18px;box-shadow:none!important;backdrop-filter:none!important}
+html[data-style=redline] :is(button,input:not([type=checkbox]):not([type=range]):not([type=radio]),select,textarea){font-family:inherit;color:var(--ink);background:#242424;border:1px solid #383838;border-radius:12px}
+html[data-style=redline] :is(button[aria-pressed=true],.primary-button,.submit-button,.profile-button,.summary-card.accent){background:#c92330!important;color:white!important;border-color:#e33c48!important}
+html[data-style=redline] :is(.tl-current,.schedule-lesson.current){background:#251416!important;border-color:#ff5257!important;box-shadow:none!important}
+html[data-style=redline] :is(progress,input[type=range],input[type=checkbox]){accent-color:#ff5257}
+html[data-style=redline] .r62-bars span{background:#c92330}
+html[data-style=redline] #bottomNav button{background:transparent!important;border:0;color:#b3b3b3!important}
+html[data-style=redline] #bottomNav button span:has(svg){background:transparent!important;color:inherit!important}
+html[data-style=redline] #bottomNav :is(button.active,button[aria-current=page],button[aria-selected=true]){color:#ff5257!important}
+html[data-style=redline] .hero h1{letter-spacing:-.035em}
+html[data-style=redline] :focus-visible{outline:2px solid #ff5257;outline-offset:3px}

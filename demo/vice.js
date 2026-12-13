@@ -1,0 +1,1 @@
+(()=>{const style=document.querySelector('#styleChoice');style?.addEventListener('change',()=>{if(style.value!=='vice')return;const bg=document.querySelector('.atmosphere-settings select');if(bg){bg.value='evening';bg.dispatchEvent(new Event('change'))}})})();

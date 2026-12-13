@@ -1,0 +1,18 @@
+/* Final layout guardrails; preserve theme colors and user settings. */
+html body main{padding-bottom:calc(var(--ritm-dock-space,110px) + 12px)!important;min-width:0}
+html body header.topbar.topbar{position:relative!important;inset:auto!important;flex-shrink:0;box-sizing:border-box}
+html body #bottomNav.fluid-dock{box-sizing:border-box;bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
+html body #bottomNav button{min-width:0;overflow:hidden}
+html body #bottomNav .dock-label{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html body :is(.summary-card,.subject-card,.schedule-lesson,.tl-card,.identity-panel,.home-calendar,.studio-pet,.schedule-panel){min-width:0;overflow-wrap:anywhere;box-sizing:border-box}
+html body :is(select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range])){min-width:0;max-width:100%;box-sizing:border-box}
+html body dialog{box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overscroll-behavior:contain}
+html body :is(.dock-dialog,.cs-sheet){max-width:100%;max-height:85dvh}
+html body .identity-calendar{grid-template-columns:repeat(7,minmax(0,1fr));min-width:0;gap:3px}
+html body .identity-calendar button{min-width:0;max-width:100%;padding:5px 0;overflow:hidden;font-size:clamp(10px,3.5vw,16px)}
+html body .identity-calendar button small{font-size:clamp(8px,2.5vw,12px);overflow-wrap:anywhere}
+html body .home-calendar>div:first-of-type{flex-wrap:wrap}
+html body .studio-pet svg{max-width:100%;height:auto}
+@media(max-width:360px){html body #bottomNav .dock-label{font-size:9px}html body #bottomNav.fluid-dock{gap:1px;padding:4px!important}html body .identity-calendar{gap:2px}}
+@media(max-height:480px) and (orientation:landscape){#introGlyph .splash-greeting{top:8%}#introGlyph .splash74-brand{bottom:8%;font-size:36px}}
+@media(prefers-reduced-motion:reduce){html body #bottomNav.fluid-dock::before,html body #introGlyph{transition:none!important}html body :is(.studio-pet,.atmosphere-layer,.splash-orb){animation:none!important}}

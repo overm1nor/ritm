@@ -1,0 +1,16 @@
+#cleanSettings .s78-tabs{display:flex;gap:4px;padding:4px;background:var(--tint,var(--paper));border:1px solid var(--line);border-radius:16px;margin:8px 0}#cleanSettings .s78-tabs button{flex:1;min-width:0;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);padding:6px}#cleanSettings .s78-tabs button[aria-pressed=true]{background:var(--blue);color:var(--page);font-weight:700}html.ritm-lite-effects body :is(.summary-card,.subject-card,.schedule-lesson,.identity-panel,.dashboard-panel,.profile-panel,.group-card,.dashboard-grid article,.about,.studio-pet,.schedule-panel,#bottomNav,.sidebar){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.ritm-lite-effects body :is(.summary-card,.subject-card,.schedule-lesson,.identity-panel,.studio-pet){box-shadow:none!important}html.ritm-scrolling .studio-pet *,html.ritm-scrolling .atmosphere-layer{animation-play-state:paused!important}html.ritm-lite-effects .atmosphere-layer{will-change:auto!important}html.ritm-lite-effects #bottomNav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* Avoid full-screen backdrop sampling on mobile while keeping tinted surfaces. */
+html.ritm-lite-effects body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.ritm-lite-effects body dialog::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(0,0,0,.48)}
+html.ritm-lite-effects body #introGlyph .splash-bg{filter:none}
+html.ritm-lite-effects body #introGlyph .splash-orb{animation:none}
+html body #introGlyph[aria-hidden=true]{pointer-events:none!important}
+html.ritm-lite-effects body .screen-enter{animation:none!important}
+
+/* Search cards: shared inner spacing, without changing the screen gutter. */
+body .college-search-screen.dashboard-panel { padding:0; background:transparent; border:0; box-shadow:none; }
+body .college-search-screen > article, body .college-search-screen > .identity-panel { box-sizing:border-box; min-width:0; width:100%; padding:16px; margin:0 0 12px; border:1px solid var(--line); border-radius:var(--radius,16px); background:var(--paper); }
+body .college-search-screen > article > h3, body .college-search-screen > .identity-panel > h3 { margin:0 0 12px; }
+body .college-search-screen #collegeQuery, body .college-search-screen > .identity-panel > input { box-sizing:border-box; width:100%; margin:0; }
+body .college-search-screen #collegeResults:empty, body .college-search-screen #searchCalendar:empty { display:none; }

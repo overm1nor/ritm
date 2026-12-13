@@ -1,0 +1,311 @@
+/* Переключатель темы и тёмная палитра поверх основной вёрстки. */
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.theme-toggle:hover {
+  background: #eef3ff;
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid rgba(36, 88, 198, .25);
+  outline-offset: 2px;
+}
+
+.search input::placeholder,
+.login-dialog input::placeholder {
+  color: #8b99b5;
+}
+
+.login-dialog {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --navy: #0a1424;
+  --blue: #7ba5ff;
+  --ink: #e8eefb;
+  --muted: #9aa8c4;
+  --line: #263650;
+  --paper: #131e33;
+  --green: #3ec48c;
+  color: #e8eefb;
+  background: #0a1220;
+}
+
+html[data-theme="dark"] body {
+  background: linear-gradient(135deg, #0a1424 0%, #0d1a30 100%);
+}
+
+html[data-theme="dark"] .sidebar {
+  background: linear-gradient(180deg, #081120, #0b1a36);
+}
+
+html[data-theme="dark"] .brand-mark {
+  background: #e8eefb;
+  color: #0b1a36;
+}
+
+html[data-theme="dark"] .privacy-note {
+  background: rgba(3, 12, 26, .45);
+  border-color: rgba(255, 255, 255, .12);
+}
+
+html[data-theme="dark"] .topbar {
+  border-bottom-color: rgba(38, 54, 80, .9);
+  background: rgba(10, 18, 32, .8);
+}
+
+html[data-theme="dark"] .status-pill {
+  background: #151f33;
+  border-color: var(--line);
+  color: #b7c4dd;
+}
+
+html[data-theme="dark"] .eyebrow {
+  color: #8da3cf;
+}
+
+html[data-theme="dark"] .group-card {
+  background: #16233c;
+  border-color: #243553;
+}
+
+html[data-theme="dark"] .group-card span,
+html[data-theme="dark"] .group-card small {
+  color: #93a2bd;
+}
+
+html[data-theme="dark"] .summary-card {
+  background: var(--paper);
+  border-color: var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+}
+
+html[data-theme="dark"] .summary-card.accent {
+  background: linear-gradient(135deg, #1b3f8f, #2e63cf);
+}
+
+html[data-theme="dark"] .metric-icon.blue {
+  background: #1b2b47;
+  color: #8fb4ff;
+}
+
+html[data-theme="dark"] .metric-icon.lilac {
+  background: #2a2142;
+  color: #b79cf0;
+}
+
+html[data-theme="dark"] .search {
+  background: var(--paper);
+  border-color: var(--line);
+  color: #8b99b5;
+}
+
+html[data-theme="dark"] .search:focus-within {
+  outline-color: rgba(123, 165, 255, .2);
+  border-color: #3f5b8f;
+}
+
+html[data-theme="dark"] .subject-card {
+  background: var(--paper);
+  border-color: #243149;
+}
+
+html[data-theme="dark"] .subject-card:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+
+html[data-theme="dark"] .subject-card:focus-visible {
+  outline-color: rgba(123, 165, 255, .35);
+}
+
+html[data-theme="dark"] .subject-index {
+  background: #1a2942;
+  color: #8fb4ff;
+}
+
+html[data-theme="dark"] .subject-chevron {
+  color: #5f6b82;
+}
+
+html[data-theme="dark"] .mark.empty strong {
+  color: #5f6b82;
+}
+
+html[data-theme="dark"] .about {
+  background: #101a2c;
+  border-color: #243149;
+}
+
+html[data-theme="dark"] .about-grid div {
+  background: #16233a;
+}
+
+html[data-theme="dark"] footer {
+  color: #7b88a2;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+  background: #1b2942;
+}
+
+html[data-theme="dark"] .theme-toggle:focus-visible {
+  outline-color: rgba(123, 165, 255, .4);
+}
+
+html[data-theme="dark"] .select-field {
+  background: var(--paper);
+  border-color: #243149;
+}
+
+html[data-theme="dark"] .select-field.featured {
+  border-color: #35507f;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+
+html[data-theme="dark"] .select-field label {
+  color: #8b99b5;
+}
+
+html[data-theme="dark"] .select-field select {
+  background:
+    linear-gradient(45deg, transparent 50%, #8b99b5 50%) calc(100% - 10px) calc(50% + 1px) / 5px 5px no-repeat,
+    linear-gradient(135deg, #8b99b5 50%, transparent 50%) calc(100% - 5px) calc(50% + 1px) / 5px 5px no-repeat;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] code {
+  background: #1b2942;
+  color: #b9cdf5;
+}
+
+html[data-theme="dark"] .login-dialog {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .55);
+}
+
+html[data-theme="dark"] .login-dialog label {
+  color: #9aa8c4;
+}
+
+html[data-theme="dark"] .login-dialog input,
+html[data-theme="dark"] .login-dialog select {
+  background: #0e1728;
+  border-color: #2a3a57;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .login-dialog input:focus,
+html[data-theme="dark"] .login-dialog select:focus {
+  outline-color: rgba(123, 165, 255, .25);
+  border-color: #5577b5;
+}
+
+html[data-theme="dark"] .login-dialog input:disabled,
+html[data-theme="dark"] .login-dialog select:disabled {
+  background: #141f33;
+  color: #6f7c95;
+}
+
+html[data-theme="dark"] .dialog-close {
+  color: #9aa8c4;
+}
+
+html[data-theme="dark"] .login-dialog small {
+  color: #8391ab;
+}
+
+html[data-theme="dark"] .form-error {
+  color: #ff9d97 !important;
+}
+
+html[data-theme="dark"] .marks-dialog {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+}
+
+html[data-theme="dark"] .marks-dialog .dialog-close {
+  background: #1b2942;
+  color: #9aa8c4;
+}
+
+html[data-theme="dark"] .marks-dialog .dialog-close:hover {
+  background: #243553;
+}
+
+html[data-theme="dark"] .marks-status {
+  background: #17263f;
+  color: #a9c0e8;
+}
+
+html[data-theme="dark"] .marks-status.error {
+  background: #37171a;
+  color: #ff9d97;
+}
+
+html[data-theme="dark"] .marks-empty {
+  border-color: #31425f;
+  color: #8b99b5;
+}
+
+html[data-theme="dark"] .mark-row {
+  background: #16223a;
+  border-color: #243149;
+}
+
+html[data-theme="dark"] .mark-value {
+  background: #123326;
+  color: #6fe0ae;
+}
+
+html[data-theme="dark"] .mark-value.text {
+  background: #1b2942;
+  color: #a9c0e8;
+}
+
+html[data-theme="dark"] .mark-detail {
+  color: #b7c4dd;
+}
+
+html[data-theme="dark"] .mark-comment {
+  color: #a9c0e8;
+}
+
+html[data-theme="dark"] .marks-note {
+  color: #7b88a2;
+}
+
+@media (max-width: 640px) {
+  .theme-toggle {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 1.05rem;
+  }
+}
