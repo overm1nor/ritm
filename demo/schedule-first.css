@@ -45,3 +45,15 @@ html[data-atmosphere] #journal .schedule-first :is(.sf-head, .sf-nav) button {
 html[data-atmosphere] #journal .schedule-first .sf-week button[aria-pressed="true"] strong {
   color: #151b2f;
 }
+
+/* Keep the fixed Dock inside the 424px content frame in desktop phone mode. */
+@media(min-width:701px){
+  html[data-layout="phone"] body #bottomNav{
+    left:50%!important;
+    right:auto!important;
+    width:min(408px,calc(100vw - 40px))!important;
+    transform:translateX(-50%)!important;
+    bottom:24px!important;
+    margin-inline:0;
+  }
+}
