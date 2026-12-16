@@ -9,6 +9,24 @@ const motion=$('winterMotion');motion.checked=read('motion',true);motion.onchang
 function appearance(){const d=today(),m=Number(d.slice(5,7)),season=m===12||m===1&&Number(d.slice(8))<=7?'christmas':m<=2?'winter':m<=5?'spring':m<=8?'spring':'retro';root.dataset.season=season;const active=root.dataset.style==='seasonal'?season:root.dataset.style;holiday.hidden=active!=='christmas';snow.hidden=active!=='christmas'||!motion.checked;garland.classList.toggle('animated',motion.checked);}
 new MutationObserver(appearance).observe(root,{attributes:true,attributeFilter:['data-style']});appearance();setInterval(appearance,60000);
 const risk=panel(document.querySelector('.journal-section'),'Предметы, требующие внимания'),riskList=node('ul','',risk);node('small','Ориентир по средним баллам, не официальный список задолженностей.',risk);
-function grades(){riskList.replaceChildren();if($('connectButton').textContent!=='Выйти'){node('li','Войдите в деможурнал для анализа оценок.',riskList);return}const subjects=activeSubjects();for(const s of subjects){const v=Number(String(s.average||'').replace(',','.'));if(v>=2&&v<3.5)node('li',s.name+' — '+s.average,riskList)}if(!riskList.children.length)node('li','Нет средних баллов ниже 3,5.',riskList)}
+function grades(){
+  riskList.replaceChildren();
+  const demo=window.ritmEntryMode==='demo';
+  if(!demo&&$('connectButton')?.textContent!=='Выйти'){
+    node('li','Войдите в журнал для анализа оценок.',riskList);
+    return;
+  }
+  const graded=activeSubjects().map(subject=>({
+    subject,
+    average:Number(String(subject.average??'').replace(',','.')),
+  })).filter(({average})=>Number.isFinite(average)&&average>=2&&average<=5);
+  for(const {subject,average} of graded){
+    if(average<3.5)node('li',subject.name+' — '+subject.average,riskList);
+  }
+  if(!riskList.children.length){
+    const message=demo&&!graded.length?'В выбранном периоде пока нет оценок.':'Нет средних баллов ниже 3,5.';
+    node('li',message,riskList);
+  }
+}
 new MutationObserver(grades).observe($('subjectList'),{childList:true});grades();
 })();

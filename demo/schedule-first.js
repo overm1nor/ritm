@@ -17,7 +17,30 @@ if(pet&&greeting){
  const petDialog=el('dialog','',document.body,'sf-pet-dialog');petDialog.setAttribute('aria-label','Ритмик');el('h2','Ритмик',petDialog);if(actions){for(const original of actions.querySelectorAll('button')){const label=original.title||original.getAttribute('aria-label')||original.textContent;button(label,petDialog,()=>{petDialog.close();original.click()})}}button('Настройки Ритмика',petDialog,()=>{petDialog.close();window.ritmOpenSettings?.('pet')});button('Закрыть',petDialog,()=>petDialog.close());
 }
 const head=el('div','',panel,'sf-head');el('h2','Расписание',head);const refresh=button('↻',head,()=>document.getElementById('scheduleRefresh')?.click());refresh.setAttribute('aria-label','Обновить расписание');
-const syncLabel=el('small','Расписание ещё не синхронизировано',panel,'sf-sync');function updateSync(){const d=window.diarySchedule;if(d?.updatedAt&&['live','stale'].includes(d.source)){const date=new Date(d.updatedAt);if(Number.isFinite(+date))syncLabel.textContent=(d.source==='stale'?'Сохранённое расписание · ':'Обновлено: ')+date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}else if(d?.source==='snapshot')syncLabel.textContent='Расписание из резервной копии';}const nav=el('div','',panel,'sf-nav');button('‹',nav,()=>{selected=add(selected,-7);draw()}).setAttribute('aria-label','Предыдущая неделя');const month=button('',nav,openCalendar);month.setAttribute('aria-label','Открыть календарь');month.setAttribute('aria-haspopup','dialog');button('›',nav,()=>{selected=add(selected,7);draw()}).setAttribute('aria-label','Следующая неделя');
+const syncLabel=el('small','Расписание ещё не синхронизировано',panel,'sf-sync');
+syncLabel.setAttribute('role','status');
+function updateSync(){
+ const d=window.diarySchedule;
+ if(window.ritmEntryMode==='demo'||d?.source==='demo'){
+  const phase=window.diaryDemoScheduleLoadState;
+  refresh.disabled=phase==='loading';
+  let message;
+  if(phase==='loading')message=d?.source==='demo'?'Обновляем деморасписание…':'Загружаем деморасписание…';
+  else if(phase==='error')message=d?.source==='demo'?'Не удалось обновить деморасписание. Показаны предыдущие данные.':'Не удалось загрузить деморасписание.';
+  else if(phase==='refreshed'){
+   const date=new Date(d?.updatedAt);
+   message='Деморасписание обновлено'+(Number.isFinite(+date)?' · '+date.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'');
+  }else message=d?.source==='demo'?'Демонстрационное расписание · вымышленные данные':'Деморасписание ещё не загружено';
+  if(syncLabel.textContent!==message)syncLabel.textContent=message;
+  return;
+ }
+ if(d?.updatedAt&&['live','stale'].includes(d.source)){
+  const date=new Date(d.updatedAt);
+  if(Number.isFinite(+date))syncLabel.textContent=(d.source==='stale'?'Сохранённое расписание · ':'Обновлено: ')+date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ }else if(d?.source==='snapshot')syncLabel.textContent='Расписание из резервной копии';
+}
+window.addEventListener('diary-demo-schedule-load',updateSync);
+const nav=el('div','',panel,'sf-nav');button('‹',nav,()=>{selected=add(selected,-7);draw()}).setAttribute('aria-label','Предыдущая неделя');const month=button('',nav,openCalendar);month.setAttribute('aria-label','Открыть календарь');month.setAttribute('aria-haspopup','dialog');button('›',nav,()=>{selected=add(selected,7);draw()}).setAttribute('aria-label','Следующая неделя');
 const calendar=el('dialog','',document.body,'sf-calendar-screen');calendar.setAttribute('aria-label','Календарь');const bar=el('header','',calendar,'sf-calendar-bar');button('‹ Назад',bar,closeCalendar);el('h2','Календарь',bar);const calNav=el('div','',calendar,'sf-nav');let browsing=selected;button('‹',calNav,()=>{browsing=shiftMonth(browsing,-1);drawCalendar()}).setAttribute('aria-label','Предыдущий месяц');const calTitle=el('strong','',calNav);button('›',calNav,()=>{browsing=shiftMonth(browsing,1);drawCalendar()}).setAttribute('aria-label','Следующий месяц');const monthGrid=el('div','',calendar,'sf-week sf-month');el('p','• Занятия · Экз. — экзамены · Фиолетовый — учебная практика · Синий — производственная практика',calendar,'sf-calendar-legend');const examStatus=el('p','',calendar,'sf-calendar-legend');const week=el('div','',panel,'sf-week'),list=el('div','',panel,'sf-list');
 function openCalendar(){if(calendar.open)return;browsing=selected;drawCalendar();calendar.showModal();window.ritmSyncExams?.();window.ritmSyncGroupStatus?.();document.documentElement.classList.add('sf-calendar-open')}
 let closing=false;function closeCalendar(){if(!calendar.open||closing)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){calendar.close();return}closing=true;calendar.classList.add('sf-closing');setTimeout(()=>{calendar.close();calendar.classList.remove('sf-closing');closing=false},220)}

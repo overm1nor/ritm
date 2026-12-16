@@ -16,6 +16,32 @@ function updateRest(){
  const card=document.createElement('section');card.className='schedule-rest';card.innerHTML='<svg viewBox="0 0 100 90" width="84" height="76" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M30 26q-8-8 0-16 M47 26q-8-8 0-16 M64 26q-8-8 0-16 M74 37h9a11 11 0 0 1 0 22H72 M20 77h60"/><path d="M23 34h51v19a25 25 0 0 1-51 0z" fill="currentColor"/></g></svg><strong>На сегодня всё!</strong><p>Все пары закончились. Можно выдохнуть и немного отдохнуть.</p><small>Хорошего отдыха ♡</small>';list.append(card);
 }
 setInterval(()=>{if(!document.hidden&&!window.ritmScrolling&&list.getClientRects().length)updateRest()},30000);
-async function load(){if(busy)return;busy=true;status.textContent='Обновление…';try{const r=await fetch('/api/schedule');if(!r.ok)throw Error('HTTP '+r.status);data=await r.json(); window.diarySchedule=data; window.dispatchEvent(new Event("diary-schedule"));const old=week.value,t=today();const current=data.weeks.find(w=>w.days[0]<=t&&w.days.at(-1)>=t)||data.weeks.find(w=>w.days[0]>t)||data.weeks.at(-1);opts(week,data.weeks.map(w=>[w.id,`${label(w.days[0])} — ${label(w.days.at(-1))}${w.status==='draft'?' · черновик':''}`]),old||current.id);status.textContent=data.source==='demo'?'Демонстрационное расписание':data.source==='live'?'Google Таблицы · обновлено '+new Date(data.updatedAt).toLocaleTimeString('ru-RU'):data.source==='snapshot'?'Резервная копия из загруженного файла · онлайн недоступен':'Нет связи с Google · показаны сохранённые данные';render();}catch(e){status.textContent='Не удалось загрузить расписание: '+e.message;}finally{busy=false;}}
-window.addEventListener('diary-college-view',()=>{manual=false;render();});week.addEventListener('change',render);group.addEventListener('change',()=>{manual=true;draw();});day.addEventListener('change',draw);$('scheduleRefresh').addEventListener('click',load);new MutationObserver(()=>{manual=false;if(data)render();}).observe($('heroGroup'),{childList:true,characterData:true,subtree:true});load();setInterval(()=>{if(!document.hidden)load()},300000);
+function publishDemoLoadState(phase){
+  if(window.ritmEntryMode!=='demo')return;
+  window.diaryDemoScheduleLoadState=phase;
+  window.dispatchEvent(new Event('diary-demo-schedule-load'));
+}
+async function load(manualRefresh=false){
+  if(busy)return;
+  busy=true;
+  status.textContent='Обновление…';
+  publishDemoLoadState('loading');
+  try{
+    const r=await fetch('/api/schedule');
+    if(!r.ok)throw Error('HTTP '+r.status);
+    data=await r.json();
+    window.diarySchedule=data;
+    window.dispatchEvent(new Event('diary-schedule'));
+    const old=week.value,t=today();
+    const current=data.weeks.find(w=>w.days[0]<=t&&w.days.at(-1)>=t)||data.weeks.find(w=>w.days[0]>t)||data.weeks.at(-1);
+    opts(week,data.weeks.map(w=>[w.id,`${label(w.days[0])} — ${label(w.days.at(-1))}${w.status==='draft'?' · черновик':''}`]),old||current.id);
+    status.textContent=data.source==='demo'?'Демонстрационное расписание':data.source==='live'?'Google Таблицы · обновлено '+new Date(data.updatedAt).toLocaleTimeString('ru-RU'):data.source==='snapshot'?'Резервная копия из загруженного файла · онлайн недоступен':'Нет связи с Google · показаны сохранённые данные';
+    render();
+    publishDemoLoadState(manualRefresh?'refreshed':'ready');
+  }catch(e){
+    status.textContent='Не удалось загрузить расписание: '+e.message;
+    publishDemoLoadState('error');
+  }finally{busy=false;}
+}
+window.addEventListener('diary-college-view',()=>{manual=false;render();});week.addEventListener('change',render);group.addEventListener('change',()=>{manual=true;draw();});day.addEventListener('change',draw);$('scheduleRefresh').addEventListener('click',()=>load(true));new MutationObserver(()=>{manual=false;if(data)render();}).observe($('heroGroup'),{childList:true,characterData:true,subtree:true});load();setInterval(()=>{if(!document.hidden)load()},300000);
 })();
