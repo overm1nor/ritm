@@ -57,3 +57,16 @@ html[data-atmosphere] #journal .schedule-first .sf-week button[aria-pressed="tru
     margin-inline:0;
   }
 }
+
+/* The mini mascot uses currentColor for its body; do not let it inherit dark
+   theme ink over a dark photograph. Embedded outfit and accessory colors stay. */
+html[data-atmosphere] body #journal .sf-mini-pet .sf-pet-trigger strong svg{
+  color:#eef3ff;
+  filter:drop-shadow(0 1px 1px #0b1427) drop-shadow(0 2px 5px #0b142799);
+}
+@media(min-width:900px) and (min-aspect-ratio:4/3){
+  html:not([data-layout=phone]) body #journal .sf-mini-pet .sf-pet-trigger strong svg{
+    width:72px!important;
+    max-height:59px!important;
+  }
+}

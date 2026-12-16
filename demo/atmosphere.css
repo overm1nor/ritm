@@ -23,3 +23,38 @@ html[data-solid-wallpaper] .atmosphere-layer{visibility:hidden}
   .atmosphere-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
   .atmosphere-gallery img{aspect-ratio:16/10;object-fit:contain}
 }
+
+/* Wide workspace: one sharp, edge-to-edge scene instead of a floating phone image.
+   Keep the photo, its animation coordinates and the selected wallpaper unchanged. */
+@media(min-width:900px) and (min-aspect-ratio:4/3){
+  html:not([data-layout=phone]) .atmosphere-layer{
+    inset-inline-start:252px;
+    background-image:var(--ritm-wallpaper)!important;
+    background-size:cover;
+    background-position:50% var(--ritm-wide-anchor);
+    --ritm-wide-anchor:57%;
+    --scene-width:max(calc(100vw - 252px),56.25dvh);
+    --scene-height:max(100dvh,calc((100vw - 252px) * 16 / 9));
+  }
+  html:not([data-layout=phone]) .atmosphere-layer[data-scene^="pixel-"]{
+    --ritm-wide-anchor:52%;
+  }
+  html:not([data-layout=phone]) .atmosphere-layer::before{content:none}
+  html:not([data-layout=phone]) .atmosphere-portrait{display:none}
+  html:not([data-layout=phone]) .atmosphere-layer :is(.pixel-live,.campus-live-lights){
+    left:50%;top:var(--ritm-wide-anchor);
+    width:var(--scene-width);height:var(--scene-height);
+    transform:translate(-50%,calc(0% - var(--ritm-wide-anchor)));
+    border-radius:0;
+  }
+  html:not([data-layout=phone]) .atmosphere-layer.visible::after{
+    background:linear-gradient(180deg,#080b15bc 0%,#080b157a 42%,#080b15b3 100%),
+               linear-gradient(90deg,#080b1555,transparent 46%,#080b152f);
+  }
+  html:not([data-layout=phone]) .atmosphere-gallery img{
+    object-fit:cover;object-position:50% 57%;
+  }
+  html:not([data-layout=phone]) .atmosphere-gallery button[data-scene^="pixel-"] img{
+    object-position:50% 52%;
+  }
+}
