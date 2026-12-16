@@ -1,0 +1,85 @@
+/* Scope the surface palette to the panels that sit over photo wallpapers.
+   The original light/dark theme still applies when wallpapers are off. */
+html[data-atmosphere]:not([data-solid-wallpaper]) :is(#about, .profile-panel) {
+  --profile-surface: #252b3b;
+  --profile-text: #f5f7fc;
+  --profile-muted: #bdc7da;
+  --profile-line: #505d74;
+  --profile-focus: #bfcbff;
+}
+
+html[data-atmosphere]:not([data-solid-wallpaper]) #about :is(.about-grid > div, .demo-controls),
+html[data-atmosphere]:not([data-solid-wallpaper]) .profile-panel > .select-field {
+  background: var(--profile-surface);
+  color: var(--profile-text);
+  border: 1px solid var(--profile-line);
+  box-shadow: none;
+  color-scheme: dark;
+}
+
+html[data-atmosphere]:not([data-solid-wallpaper]) #about .about-grid > div > strong,
+html[data-atmosphere]:not([data-solid-wallpaper]) .profile-panel > .select-field select {
+  color: var(--profile-text);
+}
+
+html[data-atmosphere]:not([data-solid-wallpaper]) #about .about-grid > div > span,
+html[data-atmosphere]:not([data-solid-wallpaper]) #about .demo-controls label,
+html[data-atmosphere]:not([data-solid-wallpaper]) .profile-panel > .select-field label {
+  color: var(--profile-muted);
+}
+
+#about .demo-controls {
+  display: grid;
+  gap: 12px;
+  margin-block: 0 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#about .demo-controls > strong {line-height: 1.35}
+#about .demo-controls > label {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 360px);
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+#about .demo-controls select {
+  appearance: auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--profile-line, var(--line));
+  border-radius: 10px;
+  background: var(--profile-surface, var(--paper));
+  color: var(--profile-text, var(--ink));
+  font: inherit;
+  cursor: pointer;
+}
+#about .demo-controls select:focus-visible,
+.profile-panel select:focus-visible,
+html body #bottomNav button:focus-visible {
+  outline: 2px solid var(--profile-focus, var(--blue));
+  outline-offset: 3px;
+}
+
+.profile-panel > .select-field {min-width: 0}
+.profile-panel > .select-field select {min-height: 28px}
+
+html[data-atmosphere]:not([data-solid-wallpaper]) body #bottomNav button:not([aria-current="page"]) {
+  color: #c3cce0;
+}
+html[data-atmosphere]:not([data-solid-wallpaper]) body #bottomNav button:not([aria-current="page"]) .dock-label {
+  color: inherit;
+}
+html body #bottomNav .dock-label {font-size: .75rem; line-height: 1.2}
+@media(max-width:360px){
+  html body #bottomNav .dock-label {font-size: .6875rem}
+}
