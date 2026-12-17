@@ -16,6 +16,8 @@
 
 </div>
 
+[![РИТМ: расписание, смена оформления и новый образ Ритмика](assets/ritm-demo-loop.gif)](https://overm1nor.github.io/ritm/demo/)
+
 ---
 
 ## 01 / Миссия
