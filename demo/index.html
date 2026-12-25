@@ -6,18 +6,22 @@
   <meta name="theme-color" content="#183b8f">
   <meta name="description" content="Веб-прототип дневника Demo Edition">
   <title>РИТМ — Demo Edition</title>
-  <script src="appearance-init.js"></script>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="profiles.css">
-  <link rel="stylesheet" href="marks.css">
-  <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="appearance.css">
-  <link rel="stylesheet" href="schedule.css">
-  <link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="intelligence.css?v=6">
+  <script src="appearance/appearance-init.js"></script>
+  <link rel="stylesheet" href="ui/styles.css">
+  <link rel="stylesheet" href="journal/profiles.css">
+  <link rel="stylesheet" href="journal/marks.css">
+  <link rel="stylesheet" href="appearance/theme.css">
+  <link rel="stylesheet" href="appearance/appearance.css">
+  <link rel="stylesheet" href="schedule/schedule.css">
+  <link rel="stylesheet" href="home/dashboard.css">
+  <link rel="stylesheet" href="schedule/intelligence.css?v=6">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="splash74.css"><style>.college-search-screen{margin:24px 16px 0!important;width:auto!important;min-width:0;box-sizing:border-box}.college-search-screen article,.college-search-screen .identity-panel{box-sizing:border-box;min-width:0;width:100%}.college-search-screen input{width:100%;box-sizing:border-box}.profile-motto{font-style:italic}</style></head>
-<body><div id="introGlyph" role="status" aria-label="Запуск РИТМ"><div class="splash-bg" aria-hidden="true"></div><div class="splash-orb splash-orb-top" aria-hidden="true"></div><div class="splash-orb splash-orb-bottom" aria-hidden="true"></div><div class="splash-greeting"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 3 33 10 37 24 28 36 12 36 3 24 7 10Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><div class="splash-greeting-line"><div class="splash-greeting-text"></div><strong class="splash-name"></strong></div></div><div class="splash74-brand">РИТМ<span class="splash-vice-mark" aria-hidden="true">VI</span><small>Твой учебный ритм</small></div></div><script src="splash74.js"></script>
+<link rel="stylesheet" href="ui/mobile.css">
+  <link rel="stylesheet" href="ui/splash.css">
+  <style>.college-search-screen{margin:24px 16px 0!important;width:auto!important;min-width:0;box-sizing:border-box}.college-search-screen article,.college-search-screen .identity-panel{box-sizing:border-box;min-width:0;width:100%}.college-search-screen input{width:100%;box-sizing:border-box}.profile-motto{font-style:italic}</style></head>
+<body><div id="introGlyph" role="status" aria-label="Запуск РИТМ"><div class="splash-bg" aria-hidden="true"></div><div class="splash-orb splash-orb-top" aria-hidden="true"></div><div class="splash-orb splash-orb-bottom" aria-hidden="true"></div><div class="splash-greeting"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 3 33 10 37 24 28 36 12 36 3 24 7 10Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><div class="splash-greeting-line"><div class="splash-greeting-text"></div><strong class="splash-name"></strong></div></div><div class="splash74-brand">РИТМ<span class="splash-vice-mark" aria-hidden="true">VI</span><small>Твой учебный ритм</small></div></div>
+  <script src="ui/splash.js"></script>
   <div class="shell">
     <aside class="sidebar" aria-label="Навигация">
       <a class="brand" href="#top" aria-label="РИТМ — Demo Edition">
@@ -150,9 +154,121 @@
     <div class="grade-mode" role="group" aria-label="Вид оценок"><button type="button" data-grade-mode="marks">Все оценки</button><button type="button" data-grade-mode="stats">Статистика</button></div><ul class="marks-list" id="marksList"></ul><div id="gradeStats" hidden></div>
     <p class="marks-note">Оценки загружаются из журнала деможурнал в режиме только для чтения.</p>
   </dialog>
-  <script src="dashboard-core.js"></script>
-  <script src="welcome-core.js"></script><script src="welcome.js"></script><script src="app.js"></script>
-  <script src="group-picker.js"></script><script src="practice.js"></script><script src="separated-core.js"></script><script src="schedule.js?v=web-fix-6"></script>
-  <script src="dashboard.js"></script><script src="intelligence.js?v=6"></script>
-<link rel="stylesheet" href="v2.css"><script src="dock-core.js"></script><script src="v2.js"></script><script src="mobile.js"></script><script src="native-features.js"></script><link rel="stylesheet" href="winter.css"><script src="winter.js?v=web-fix-6"></script><link rel="stylesheet" href="space.css"><script src="space.js"></script><link rel="stylesheet" href="flow.css"><script src="flow.js"></script><link rel="stylesheet" href="personal.css"><script src="personal.js"></script><link rel="stylesheet" href="identity.css"><script src="identity.js"></script><link rel="stylesheet" href="studio.css"><script src="mascot-core.js"></script><script src="fashion.js"></script><script src="studio.js"></script><link rel="stylesheet" href="smart.css"><link rel="stylesheet" href="practice-life.css"><script src="practice-life-core.js"></script><script src="practice-life.js"></script><script src="practice-prompt.js"></script><link rel="stylesheet" href="companion.css"><script src="companion-core.js"></script><script src="companion.js"></script><link rel="stylesheet" href="next-level.css"><script src="next-level.js"></script><link rel="stylesheet" href="refined.css"><link rel="stylesheet" href="designer.css"><script src="designer.js"></script><script src="refined.js"></script><script src="fluid-core.js"></script><link rel="stylesheet" href="fluid.css"><script src="fluid.js"></script><link rel="stylesheet" href="icon-studio.css"><script src="icon-studio.js"></script><link rel="stylesheet" href="launcher-gallery.css"><script src="dynamic-icon-core.js"></script><script src="launcher-gallery.js"></script><link rel="stylesheet" href="atmosphere.css?v=desktop-10"><script src="atmosphere.js?v=desktop-10"></script><link rel="stylesheet" href="air.css"><script src="air.js"></script><link rel="stylesheet" href="separated.css"><link rel="stylesheet" href="timeline.css"><script src="timeline-core.js"></script><script src="timeline.js"></script><link rel="stylesheet" href="next-experience.css"><script src="next-experience.js"></script><link rel="stylesheet" href="clean.css"><script src="clean.js"></script><link rel="stylesheet" href="refined62.css"><script src="refined62.js"></script><link rel="stylesheet" href="redline.css"><link rel="stylesheet" href="dock.css"><script src="dock.js"></script><link rel="stylesheet" href="exam.css"><script src="exam-core.js"></script><script src="exam.js"></script><link rel="stylesheet" href="refined70.css"><script src="refined70.js"></script><link rel="stylesheet" href="home71.css"><script src="home71-core.js"></script><script src="home71.js"></script><link rel="stylesheet" href="living.css"><script src="living-core.js"></script><script src="living.js"></script><link rel="stylesheet" href="header721.css"><script src="header721.js"></script><link rel="stylesheet" href="settings73.css"><script src="settings73.js"></script><link rel="stylesheet" href="fresh-buttons.css"><script src="fresh-buttons.js"></script><link rel="stylesheet" href="welcome.css"><link rel="stylesheet" href="compact-schedule.css"><script src="compact-schedule.js"></script><script>window.ritmSplashReady?.()</script><link rel="stylesheet" href="vice.css"><script src="vice.js"></script><link rel="stylesheet" href="polish.css"><script src="polish.js"></script><link rel="stylesheet" href="modern-controls.css"><script src="modern-controls.js"></script><link rel="stylesheet" href="stability.css"><script src="stability.js"></script><link rel="stylesheet" href="smooth78.css"><script src="smooth78.js"></script><link rel="stylesheet" href="typography.css"><script src="typography.js?v=beta-fixes-9"></script><link rel="stylesheet" href="schedule-first.css?v=desktop-10"><script src="practice-mode-core.js"></script><script src="group-status.js"></script><script src="schedule-first.js?v=beta-fixes-9"></script><link rel="stylesheet" href="racing.css"><script src="grade-mode.js"></script><script src="solid-wallpaper.js"></script><script>(()=>{const about=document.getElementById('about');for(const n of [...about.children])if(!n.matches('.eyebrow,h2,p,.about-grid,.profile-credits'))n.remove();})();</script><style>#about .profile-credits{display:block!important;text-align:center;padding:24px 12px 12px;color:inherit;font-size:.9rem;overflow-wrap:anywhere}#about .profile-credits p{margin:8px 0;color:inherit;line-height:1.5}#about .profile-credits hr{opacity:.2;margin:16px 0}#about .about-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}#about{padding-bottom:32px;overflow-wrap:anywhere}</style><link rel="stylesheet" href="campus-live.css"><script src="campus-windows.js"></script><script src="campus-live.js"></script><link rel="stylesheet" href="pixel-live.css"><script src="pixel-live.js"></script><script src="demo-controls.js"></script><style>#connectButton{display:none!important}</style><link rel="stylesheet" href="interface-polish.css?v=ui-11"></body>
+  <script src="home/dashboard-core.js"></script>
+  <script src="data/sample-data.js"></script>
+  <script src="journal/app.js"></script>
+  <script src="schedule/group-picker.js"></script>
+  <script src="schedule/practice.js"></script>
+  <script src="schedule/separated-core.js"></script>
+  <script src="schedule/schedule.js?v=web-fix-6"></script>
+  <script src="home/dashboard.js"></script>
+  <script src="schedule/intelligence.js?v=6"></script>
+<link rel="stylesheet" href="ui/v2.css">
+  <script src="ui/dock-core.js"></script>
+  <script src="ui/v2.js"></script>
+  <script src="ui/mobile.js"></script>
+  <script src="ui/native-features.js"></script>
+  <link rel="stylesheet" href="appearance/winter.css">
+  <script src="appearance/winter.js?v=web-fix-6"></script>
+  <link rel="stylesheet" href="appearance/space.css">
+  <script src="appearance/space.js"></script>
+  <link rel="stylesheet" href="ui/flow.css">
+  <script src="ui/flow.js"></script>
+  <link rel="stylesheet" href="appearance/personal.css">
+  <script src="appearance/personal.js"></script>
+  <link rel="stylesheet" href="appearance/identity.css">
+  <script src="appearance/identity.js"></script>
+  <link rel="stylesheet" href="ritmik/studio.css">
+  <script src="ritmik/mascot-core.js"></script>
+  <script src="ritmik/fashion.js"></script>
+  <script src="ritmik/studio.js"></script>
+  <link rel="stylesheet" href="home/smart.css">
+  <link rel="stylesheet" href="schedule/practice-life.css">
+  <script src="schedule/practice-life-core.js"></script>
+  <script src="schedule/practice-life.js"></script>
+  <script src="schedule/practice-prompt.js"></script>
+  <link rel="stylesheet" href="ritmik/companion.css">
+  <script src="ritmik/companion-core.js"></script>
+  <script src="ritmik/companion.js"></script>
+  <link rel="stylesheet" href="ui/next-level.css">
+  <script src="ui/next-level.js"></script>
+  <link rel="stylesheet" href="ui/refined.css">
+  <link rel="stylesheet" href="ritmik/designer.css">
+  <script src="ritmik/designer.js"></script>
+  <script src="ui/refined.js"></script>
+  <script src="home/fluid-core.js"></script>
+  <link rel="stylesheet" href="home/fluid.css">
+  <script src="home/fluid.js"></script>
+  <link rel="stylesheet" href="appearance/icon-studio.css">
+  <script src="appearance/icon-studio.js"></script>
+  <link rel="stylesheet" href="appearance/launcher-gallery.css">
+  <script src="appearance/dynamic-icon-core.js"></script>
+  <script src="appearance/launcher-gallery.js"></script>
+  <link rel="stylesheet" href="appearance/atmosphere.css?v=desktop-10">
+  <script src="appearance/atmosphere.js?v=desktop-10"></script>
+  <link rel="stylesheet" href="appearance/air.css">
+  <script src="appearance/air.js"></script>
+  <link rel="stylesheet" href="schedule/separated.css">
+  <link rel="stylesheet" href="schedule/timeline.css">
+  <script src="schedule/timeline-core.js"></script>
+  <script src="schedule/timeline.js"></script>
+  <link rel="stylesheet" href="ui/next-experience.css">
+  <script src="ui/next-experience.js"></script>
+  <link rel="stylesheet" href="ui/clean.css">
+  <script src="ui/clean.js"></script>
+  <link rel="stylesheet" href="ui/refined62.css">
+  <script src="ui/refined62.js"></script>
+  <link rel="stylesheet" href="appearance/redline.css">
+  <link rel="stylesheet" href="ui/dock.css">
+  <script src="ui/dock.js"></script>
+  <link rel="stylesheet" href="schedule/exam.css">
+  <script src="schedule/exam-core.js"></script>
+  <script src="schedule/exam.js"></script>
+  <link rel="stylesheet" href="ui/refined70.css">
+  <script src="ui/refined70.js"></script>
+  <link rel="stylesheet" href="home/overview.css">
+  <script src="home/overview-core.js"></script>
+  <script src="home/overview.js"></script>
+  <link rel="stylesheet" href="home/living.css">
+  <script src="home/living-core.js"></script>
+  <script src="home/living.js"></script>
+  <link rel="stylesheet" href="ui/header.css">
+  <script src="ui/header.js"></script>
+  <link rel="stylesheet" href="ui/settings.css">
+  <script src="ui/settings.js"></script>
+  <link rel="stylesheet" href="ui/fresh-buttons.css">
+  <script src="ui/fresh-buttons.js"></script>
+  <link rel="stylesheet" href="ui/welcome.css">
+  <link rel="stylesheet" href="schedule/compact-schedule.css">
+  <script src="schedule/compact-schedule.js"></script>
+  <script>window.ritmSplashReady?.()</script>
+  <link rel="stylesheet" href="appearance/vice.css">
+  <script src="appearance/vice.js"></script>
+  <link rel="stylesheet" href="ui/polish.css">
+  <script src="ui/polish.js"></script>
+  <link rel="stylesheet" href="ui/modern-controls.css">
+  <script src="ui/modern-controls.js"></script>
+  <link rel="stylesheet" href="ui/stability.css">
+  <script src="ui/stability.js"></script>
+  <link rel="stylesheet" href="ui/motion.css">
+  <script src="ui/motion.js"></script>
+  <link rel="stylesheet" href="typography.css">
+  <script src="ui/typography.js?v=beta-fixes-9"></script>
+  <link rel="stylesheet" href="schedule/schedule-first.css?v=desktop-10">
+  <script src="schedule/practice-mode-core.js"></script>
+  <script src="schedule/group-status.js"></script>
+  <script src="schedule/schedule-first.js?v=beta-fixes-9"></script>
+  <link rel="stylesheet" href="appearance/racing.css">
+  <script src="journal/grade-mode.js"></script>
+  <script src="appearance/solid-wallpaper.js"></script>
+  <script>(()=>{const about=document.getElementById('about');for(const n of [...about.children])if(!n.matches('.eyebrow,h2,p,.about-grid,.profile-credits'))n.remove();})();</script>
+  <style>#about .profile-credits{display:block!important;text-align:center;padding:24px 12px 12px;color:inherit;font-size:.9rem;overflow-wrap:anywhere}#about .profile-credits p{margin:8px 0;color:inherit;line-height:1.5}#about .profile-credits hr{opacity:.2;margin:16px 0}#about .about-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}#about{padding-bottom:32px;overflow-wrap:anywhere}</style>
+  <link rel="stylesheet" href="appearance/campus-live.css">
+  <script src="appearance/campus-windows.js"></script>
+  <script src="appearance/campus-live.js"></script>
+  <link rel="stylesheet" href="appearance/pixel-live.css">
+  <script src="appearance/pixel-live.js"></script>
+  <script src="data/scenario-picker.js"></script>
+  <style>#connectButton{display:none!important}</style>
+  <link rel="stylesheet" href="ui/interface-polish.css?v=ui-11"></body>
 </html>
