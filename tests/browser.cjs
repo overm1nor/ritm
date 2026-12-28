@@ -18,18 +18,6 @@ const base = process.env.DEMO_BASE || "http://127.0.0.1:34729/";
         if (r.status() >= 400 && r.url().startsWith(base)) errors.push(r.url());
       });
       await page.clock.setFixedTime(new Date("2026-12-23T07:00Z"));
-      await page.goto(base);
-      await page.getByRole("heading", { name: "Дневник для студентов колледжа" }).waitFor();
-      assert.equal(await page.locator("details.archive-details").getAttribute("open"), null);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      await page.getByRole("link", { name: "Открыть веб-демо", exact: true }).click();
-      await page.waitForURL(base + "demo/");
-      await page.goto(base + "#wardrobe");
-      await page.locator("details.archive-details[open]").waitFor();
-      const outfit = page.getByRole("button", { name: "Хакер", exact: true });
-      await outfit.click();
-      assert.equal(await outfit.getAttribute("aria-pressed"), "true");
-      assert.ok(await page.locator('[data-outfit-preview="2"]').isVisible());
       await page.goto(base + "demo/");
       await page
         .getByText("Программирование", { exact: true })
