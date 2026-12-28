@@ -70,3 +70,18 @@ test("README links and project version match the site", () => {
   for (const text of [site, read("ROADMAP.md")])
     assert.ok(text.includes(version), version);
 });
+
+// The public site is a showcase, not an Android distribution channel.
+test("Public tree contains no Android builds, SQLite files or signing keys", () => {
+  const path = require("node:path");
+  const forbidden = /\.(?:apk|aab|apks|xapk|jks|keystore|sqlite3?|db3?)(?:-(?:wal|shm|journal))?$/i;
+  function scan(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "node_modules") continue;
+      const name = path.join(dir, entry.name);
+      assert.ok(!forbidden.test(entry.name), "Private artifact: " + name);
+      if (entry.isDirectory()) scan(name);
+    }
+  }
+  scan(".");
+});
